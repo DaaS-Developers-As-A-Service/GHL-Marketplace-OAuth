@@ -1,0 +1,37 @@
+<script>
+(function () {
+  // Replace later
+  var SERVER_EXCHANGE_URL = "https://YOUR_DOMAIN.com/ghl/oauth/exchange";
+
+  // Grab ?code= from the URL
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code");
+
+  if (!code) {
+    console.log("No OAuth code found in the URL.");
+    alert("No OAuth code found in the URL.");
+    return;
+  }
+
+  console.log("Exchanging OAuth code...");
+
+  fetch(SERVER_EXCHANGE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: code })
+  })
+  .then(function (res) {
+    if (res.ok) {
+      console.log("Success: code exchanged.");
+      alert("✅ Success! Code exchanged and tokens stored on the server.");
+    } else {
+      console.error("Exchange failed. Status:", res.status);
+      alert("❌ Failed to exchange code. Server returned status: " + res.status);
+    }
+  })
+  .catch(function (err) {
+    console.error("Network/server error:", err);
+    alert("❌ Failed to exchange code due to a network/server error.");
+  });
+})();
+</script>
